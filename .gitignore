@@ -1,0 +1,42 @@
+# Build
+/target/
+dist/
+
+# Ambiente
+.env
+.env.local
+*.env
+
+# Credenciais e segredos
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Logs
+*.log
+logs/
+
+# Editores e IDEs
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+
+# Cobertura de testes
+tarpaulin-report.html
+lcov.info
+coverage/
+
+# Binários locais
+/bin/
+
+# Cross-compilation
+.cross/
+
+# Agent
+CLAUDE.md

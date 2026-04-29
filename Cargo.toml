@@ -1,0 +1,69 @@
+[package]
+name = "ais-cage"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal encapsulado em Rust para execução controlada do Claude Code CLI"
+license = "MIT"
+
+[[bin]]
+name = "ais-cage"
+path = "src/main.rs"
+
+[lib]
+name = "cage"
+path = "src/lib.rs"
+
+[dependencies]
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# PTY
+portable-pty = "0.8"
+
+# Docker
+bollard = "0.18"
+futures-util = "0.3"
+
+# Credenciais
+keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
+
+# Persistência
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialização
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Erros
+thiserror = "2"
+anyhow = "1"
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Paths portáveis entre plataformas
+dirs = "5"
+
+# UUIDs para IDs de projeto
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Datas
+chrono = { version = "0.4", features = ["serde"] }
+
+# i18n
+rust-i18n = "3"
+
+[dev-dependencies]
+tempfile = "3"
+assert_fs = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
